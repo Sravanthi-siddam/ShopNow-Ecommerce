@@ -23,3 +23,6 @@ db.sqlite3
 # Operating system
 .DS_Store
 Thumbs.db
+
+db_backup.sqlite3
+shopnow_data.json
