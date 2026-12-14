@@ -12,7 +12,7 @@ STATUS_CHOICE=(
 
 
 class OrderDetail(models.Model):
-    user=models.IntegerField(default=True)
+    user = models.CharField(max_length=15)
     product_name=models.CharField(max_length=250)
     image=models.ImageField(null=True)
     qty=models.PositiveIntegerField(default=1)
