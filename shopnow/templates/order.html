@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static%}
+{% block title %}Order{% endblock title %}
+{% block content %}
+
+<div class="container">
+    <div class="border rounded p-4 m-4">
+        <h4>Your Orders</h4>
+        <hr>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Sl.No</th>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Order Date</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in order %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>
+                        {% if o.image %}
+                        <img style="height:80px;" class="rounded-circle" src="{{o.image.url}}">
+                        {% else %}
+                        <span>No Image</span>
+                        {% endif %}
+                    </td>
+                    <td>{{o.product_name}}</td>
+                    <td>{{o.ordered_date}}</td>
+                    <td>{{o.price}}</td>
+                    <td>{{o.qty}}</td>
+                    <td>{{o.status}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+{% endblock %}

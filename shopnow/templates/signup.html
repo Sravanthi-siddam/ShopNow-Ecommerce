@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Customer Signup - ShopNow{% endblock %}
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <h2 class="text-center mb-4">Customer Signup</h2>
+            {% if error %}
+            <p style="color:red;">{{ error }}</p>
+            {% endif %}
+
+            {% if message %}
+            <p style="color:green;">{{ message }}</p>
+            {% endif %}
+            {% if message %}
+            <div class="alert alert-success"> {{ message }}</div>
+            {% endif %}
+            <form action="{% url 'signup' %}" method="POST" class="shadow p-4 rounded bg-white">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Enter Your Name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mobile No:</label>
+                    <input type="text" name="mobile" class="form-control" placeholder="Enter Mobile Number" required>
+                </div>
+                <button type="submit" class="btn btn-info w-100">Signup</button>
+                <p class="text-center mt-3 mb-0"> Already have an account? <a href="/login">Login</a></p>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

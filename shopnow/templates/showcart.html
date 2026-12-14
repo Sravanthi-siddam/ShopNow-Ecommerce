@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% load static%}
+{% block title %}Cart{% endblock title %}
+{% block content %}
+<div class="container">
+    <div class="border rounded p-4 m-4">
+        <h4>My Cart</h4>
+        <hr>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Sl.No</th>
+                    <th>Product</th>
+                    <th>Name</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th></th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cart in cart %}
+
+
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td><image style="height: 80px;" class="rounded-circle" src="{{cart.product.image.url}}" alt=""></image></td>
+                    <td>{{cart.product.name}}</td>
+                    <td>{{cart.quantity}}</td>
+                    <td>RS.{{cart.product.price}}</td>
+                    <td><input type="button" pid="{{cart.product.id}}" class="minus-cart-btn btn-primary" value="-"></td>
+                    <td><span class="quantity">{{cart.quantity}}</span></td>
+                    <td><input type="button" pid="{{cart.product.id}}" class="plus-cart-btn btn-primary" value="+"></td>
+                    <td><input type="button" pid="{{cart.product.id}}" class="btn btn-danger btn-sm remove-cart" value="Remove"></td>
+
+                </tr>
+            </tbody>
+            {% endfor %}
+        </table>
+        <hr>
+        <div class="m-3 p-3">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal" class="btn btn-info w-30">Check Out</a>
+        </div>
+
+        </p>
+    </div>
+</div>
+
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Place Order</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="/checkout" method="POST">
+            {% csrf_token %}
+
+            <div class="form-group mt-3">
+                <label for="">Name</label>
+                <input required type="text" name="name" id="name" class="form-control" aria-placeholder="Enter Your Name">
+            </div>
+
+            <div class="form-group mt-3">
+                <label for="">Address </label>
+                <input required type="text" name="address" id="address" class="form-control" aria-placeholder="Enter Your Address">
+            </div>
+
+             <div class="form-group mt-3">
+                <label for="">Mobile No. </label>
+                <input required type="text" name="mobile" id="mobile" class="form-control" aria-placeholder="Enter Your Mobile Number">
+            </div>
+
+            <div class="modal-footer">
+        <a href="{% url 'checkout' %}" class="btn btn-info">Checkout</a>
+      </div>
+
+
+        </form>
+
+        
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+$(document).ready(function () {
+
+    $('.plus-cart-btn').click(function () {
+
+        var id = $(this).attr('pid');
+        var button = $(this);
+
+        $.ajax({
+            type: "GET",
+            url: "{% url 'plus_cart' %}",
+            data: {
+                prod_id: id
+            },
+            success: function (data) {
+                button.closest('tr').find('.quantity').text(data.quantity);
+            }
+        });
+
+    });
+
+});
+
+$(document).ready(function () {
+
+    $('.minus-cart-btn').click(function () {
+
+        var id = $(this).attr('pid');
+        var button = $(this);
+
+        $.ajax({
+            type: "GET",
+            url: "{% url 'minus_cart' %}",
+            data: {
+                prod_id: id
+            },
+            success: function (data) {
+                button.closest('tr').find('.quantity').text(data.quantity);
+            }
+        });
+
+    });
+
+});
+
+$(document).ready(function () {
+
+    $('.remove-cart').click(function () {
+        var id = $(this).attr('pid');
+        var button = $(this);
+        var eml = this;
+
+        $.ajax({
+            type: "GET",
+            url: "{% url 'remove_cart' %}",
+            data: {
+                prod_id: id
+            },
+            success: function (data) {
+                $(eml).closest('tr').fadeOut();
+            }
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

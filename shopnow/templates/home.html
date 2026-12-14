@@ -1,0 +1,31 @@
+
+{% extends 'base.html' %}
+{% block title %}ShopNow{% endblock %}
+{% block content %}
+<div class="shop-container">
+    <aside class="category-sidebar">
+        <h3>Categories</h3>
+        <a href="/" class="category-link">All Products</a>
+        {% for j in category %}
+            <a href="/?category={{j.id}}" class="category-link">{{j}}</a>
+        {% endfor %}
+    </aside>
+    <main class="product-section">
+        <h3 class="section-title">Our Products</h3>
+        <div class="product-grid">
+            {% for i in product %}
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="{{ i.image.url }}" alt="{{ i.name }}">
+                </div>
+                <div class="product-details">
+                    <h5>{{ i.name }}</h5>
+                    <p class="product-price">₹ {{ i.price }}</p>
+                    <a href="{% url 'productdetails' i.id %}" class="view-button">View Product</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}
