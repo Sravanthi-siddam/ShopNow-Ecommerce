@@ -34,9 +34,6 @@ def home(request):
 
 
 
-
-
-
 def signup(request):
     mobile = request.POST.get('mobile')
     if request.method == 'POST':
@@ -78,25 +75,30 @@ def login(request):
 
 
 
+
+
 def productdetails(request, pk):
+    if 'phone' not in request.session:
+        return redirect('login')
+
     product = Product.objects.get(pk=pk)
     item_already_in_cart = False
-    if request.session.has_key('phone'):
-        phone = request.session['phone']
-        totalItems=len(Cart.objects.filter(phone=phone))
-        item_already_in_cart = Cart.objects.filter( Q(product=product.id) & Q(phone=phone)).exists()
-        customer=Customer.objects.filter(phone=phone)
-        for c in customer:
-            name=c.name
-        data = {
-            'i': product,
-            'item_already_in_cart': item_already_in_cart,
-            'name':name,
-            'totalItems':totalItems
-        }
+    phone = request.session['phone']
+    totalItems = len(Cart.objects.filter(phone=phone))
+    item_already_in_cart = Cart.objects.filter(Q(product=product.id) & Q(phone=phone)).exists()
+
+    customer = Customer.objects.filter(phone=phone)
+    for c in customer:
+        name = c.name
+
+    data = {
+        'i': product,
+        'item_already_in_cart': item_already_in_cart,
+        'name': name,
+        'totalItems': totalItems
+    }
 
     return render(request, 'productdetails.html', data)
-
 
 
 
